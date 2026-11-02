@@ -70,7 +70,7 @@ python mouse.py
 
 ## 👥 Team & Acknowledgments
 
-- **Mahmoud El-Adgham** — Team Leader & ML System Integration
+- **Mahmoud El-Adgham** — Team Leader
 - **Yousef Mousa** — Teammate
 - **Hagar Hany** — Teammate
 - **Hager Samy** — Teammate
