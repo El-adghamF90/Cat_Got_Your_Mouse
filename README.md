@@ -1,85 +1,78 @@
-# Cat Got Your Mouse 🐱🐭
+# 🐱 Cat Got Your Mouse: Real-Time Hand Gesture HCI System
 
-## Hand Gesture Recognition and Mouse Control Using Machine Learning
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-00979D?style=for-the-badge&logo=google&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![PyAutoGUI](https://img.shields.io/badge/PyAutoGUI-Automation-blue?style=for-the-badge)
 
-Cat Got Your Mouse is a Python project that enables users to control their computer mouse using hand gestures captured by a webcam.
+An end-to-end vision-based Human-Computer Interaction (HCI) system that translates real-time hand gestures into desktop mouse movements, clicks, and scrolling actions using computer vision and machine learning classifiers.
 
-### Features
+Developed as the capstone project for the **National Telecommunication Institute (NTI) AI Program**.
 
-- Cursor movement using hand gestures
-- Left and right mouse clicks
-- Scrolling and drag-and-drop
-- Volume control through hand movement
-- Play/pause control using a fist gesture
+---
 
-### How It Works
+## 📌 Key Features
 
-1. MediaPipe detects 21 hand landmarks from webcam frames.
-2. The system extracts and normalizes the X and Y coordinates, producing 42 numerical features.
-3. A trained machine-learning model classifies the hand gesture.
-4. PyAutoGUI translates the recognized gesture into a computer action.
+- **Real-Time Landmark Extraction**: Tracks 21 3D hand keypoints dynamically using Google's **MediaPipe Hands** framework.
+- **Machine Learning Classification**: Evaluates hand poses dynamically using trained **Random Forest** and **Multilayer Perceptron (MLP)** models.
+- **OS Mouse Automation**: Maps predicted gestures directly to virtual cursor actions (pointer movement, left-click, right-click, scroll) via **PyAutoGUI**.
+- **Low-Latency CPU Execution**: Optimized frame processing pipeline capable of real-time execution on CPU without high-end GPU reliance.
 
-### Machine Learning
+---
 
-The project compares Random Forest and Multi-Layer Perceptron (MLP) classifiers. Model selection is based on validation performance, followed by evaluation on a separate test set.
+## 🛠️ System Architecture & Workflow
 
-### Technologies
+```text
+┌─────────────────┐     ┌──────────────────────────────────┐     ┌─────────────────────────────┐
+│   Webcam Feed   │ ──> │  OpenCV Capture & Preprocessing  │ ──> │  MediaPipe 21 Hand Keypoints│
+└─────────────────┘     └──────────────────────────────────┘     └─────────────────────────────┘
+                                                                                │
+                                                                                ▼
+┌─────────────────┐     ┌──────────────────────────────────┐     ┌─────────────────────────────┐
+│  PyAutoGUI OS   │ <── │  ML Model Inference (RF / MLP)   │ <── │ Normalized Feature Vector   │
+│  Virtual Mouse  │     └──────────────────────────────────┘     └─────────────────────────────┘
+└─────────────────┘
+```
 
-- Python
-- OpenCV
-- MediaPipe
-- NumPy and Pandas
-- Scikit-learn
-- Joblib
-- PyAutoGUI
-- Pycaw and Comtypes
+---
 
-### Installation
+## ⚙️ Tech Stack
 
-Clone the repository:
+- **Language:** Python 3.9+
+- **Computer Vision:** OpenCV, MediaPipe
+- **Machine Learning:** scikit-learn (Random Forest, MLP Classifier)
+- **Desktop Automation:** PyAutoGUI
+- **Data & Signal Processing:** NumPy, Pandas
 
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites & Environment
+Clone the repository and navigate to the project directory:
 ```bash
-git clone https://github.com/El-adghamF90/Cat_Got_Your_Mouse.git
-cd Cat_Got_Your_Mouse
+git clone [https://github.com/El-adghamF90/Cat_Got_Your_Mouse.git](https://github.com/El-adghamF90/Cat_Got_Your_Mouse.git)
+cd Cat_Got_Your_Mouse/tom-jerry
 ```
 
-Create and activate a virtual environment on Windows:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
+### 2. Install Dependencies
 ```bash
-pip install -r requirements.txt
+pip install opencv-python mediapipe scikit-learn pyautogui numpy pandas
 ```
 
-### Running the Project
-
-Train and evaluate the models:
-
-```bash
-python train.py
-```
-
-Run the hand-controlled mouse:
-
+### 3. Run the Virtual Mouse System
 ```bash
 python mouse.py
 ```
 
-Ensure the annotation data and trained model are available at the paths configured in `common.py`.
+---
 
-### Dataset Acknowledgment
+## 👥 Team & Acknowledgments
 
-The project references the HaGRID hand gesture recognition dataset:
+- **Mahmoud El-Adgham** — Team Leader & ML System Integration
+- **Yousef Mousa** — Teammate
+- **Hagar Hany** — Teammate
+- **Hager Samy** — Teammate
 
-https://github.com/hukenovs/hagrid
-
-Refer to the original repository for its dataset license and attribution requirements. Only redistribute dataset materials when permitted by their applicable terms.
-
-### Contributors
-
-- [El-adghamF90](https://github.com/El-adghamF90)
+*Developed under the guidance of instructors at the **National Telecommunication Institute (NTI)**.*
